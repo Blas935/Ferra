@@ -1,0 +1,62 @@
+:root {
+  color-scheme: dark;
+  color: #f0e6d6;
+  background: #000;
+  font-family: Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56% 44%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+#stage { position: relative; min-width: 0; min-height: 100%; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dedication {
+  align-self: center;
+  position: relative;
+  padding: 36px clamp(32px, 8vw, 138px) 50px 0;
+}
+#message {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(22px, 2.3vw, 39px);
+  line-height: 1.43;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+#message .greeting { color: #edc089; }
+.transport {
+  position: absolute;
+  inset: auto clamp(18px, 4vw, 54px) 20px auto;
+  display: flex;
+  gap: 9px;
+}
+.transport:has(button:disabled) { display: none; }
+button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #5b5140;
+  background: #0c0a08;
+  color: #eee3ca;
+  cursor: pointer;
+}
+button:hover { background: #282015; }
+button:focus-visible { outline: 2px solid #d8bd85; outline-offset: 4px; }
+@media (max-width: 700px) {
+  main { display: flex; flex-direction: column; }
+  #stage { min-height: 0; height: clamp(310px, 58svh, 590px); }
+  .dedication { width: 100%; padding: 0 25px 64px; }
+  #message { margin-inline: auto; max-width: 37ch; font-size: clamp(17px, 4.5vw, 27px); }
+  .transport { bottom: 11px; }
+}
+@media (max-height: 520px) and (min-width: 701px) {
+  .dedication { padding-block: 20px 50px; }
+  #message { font-size: clamp(18px, 2.2vw, 25px); }
+}
